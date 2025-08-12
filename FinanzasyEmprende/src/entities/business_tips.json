@@ -1,0 +1,44 @@
+
+{
+  "name": "business_tips",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["title", "content", "category", "createdAt"],
+        "properties": {
+          "title": {
+            "bsonType": "string",
+            "description": "Tip title"
+          },
+          "content": {
+            "bsonType": "string",
+            "description": "Tip content"
+          },
+          "category": {
+            "bsonType": "string",
+            "enum": ["cost_reduction", "investment", "savings", "cash_flow", "growth"],
+            "description": "Tip category"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "Creator of the tip"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Creation timestamp"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Last update timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

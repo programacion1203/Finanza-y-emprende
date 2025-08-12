@@ -1,0 +1,55 @@
+
+{
+  "name": "transactions",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["type", "amount", "description", "category", "date", "createdAt"],
+        "properties": {
+          "type": {
+            "bsonType": "string",
+            "enum": ["income", "expense"],
+            "description": "Transaction type - income or expense"
+          },
+          "amount": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Transaction amount"
+          },
+          "description": {
+            "bsonType": "string",
+            "minLength": 1,
+            "description": "Transaction description"
+          },
+          "category": {
+            "bsonType": "string",
+            "description": "Transaction category"
+          },
+          "date": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Transaction date in ISO format"
+          },
+          "creator": {
+            "bsonType": "string",
+            "description": "User who created the transaction"
+          },
+          "createdAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Creation timestamp"
+          },
+          "updatedAt": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Last update timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
